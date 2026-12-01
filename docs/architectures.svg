@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+
+  <!-- Architecture 1 -->
+  <rect x="15" y="15" width="455" height="355" rx="8" fill="#eef4fb" stroke="#2a78d6"/>
+  <text x="30" y="38" font-weight="600" fill="#1c5cab">Architecture 1: per-symbol arithmetic in the loop</text>
+
+  <rect x="30" y="60" width="70" height="40" rx="5" fill="#ffffff" stroke="#2a78d6"/>
+  <text x="65" y="85" text-anchor="middle" font-weight="600">s</text>
+  <rect x="130" y="56" width="150" height="48" rx="5" fill="#ffffff" stroke="#2a78d6"/>
+  <text x="205" y="77" text-anchor="middle" font-weight="600">k[s], start[s], bound[s]</text>
+  <text x="205" y="94" text-anchor="middle" font-size="11" fill="#57606a">one entry per symbol</text>
+
+  <rect x="130" y="140" width="150" height="44" rx="5" fill="#ffffff" stroke="#2a78d6"/>
+  <text x="205" y="160" text-anchor="middle" font-size="12">c = (x &lt; bound[s])</text>
+  <text x="205" y="176" text-anchor="middle" font-size="12">nbBits = k[s] − c</text>
+
+  <rect x="130" y="216" width="150" height="44" rx="5" fill="#ffffff" stroke="#2a78d6"/>
+  <text x="205" y="236" text-anchor="middle" font-size="12">index = (x ≫ nbBits)</text>
+  <text x="205" y="252" text-anchor="middle" font-size="12">+ start[s]</text>
+
+  <rect x="130" y="292" width="150" height="44" rx="5" fill="#ffffff" stroke="#2a78d6"/>
+  <text x="205" y="312" text-anchor="middle" font-weight="600">Encoding table</text>
+  <text x="205" y="328" text-anchor="middle" font-size="11" fill="#57606a">L entries</text>
+
+  <rect x="330" y="140" width="120" height="44" rx="5" fill="#ffffff" stroke="#2a78d6"/>
+  <text x="390" y="160" text-anchor="middle" font-size="12">output</text>
+  <text x="390" y="176" text-anchor="middle" font-size="12">x[nbBits−1 : 0]</text>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 100 80 H 128" marker-end="url(#a)"/>
+    <path d="M 205 104 V 138" marker-end="url(#a)"/>
+    <path d="M 205 184 V 214" marker-end="url(#a)"/>
+    <path d="M 205 260 V 290" marker-end="url(#a)"/>
+    <path d="M 280 162 H 328" marker-end="url(#a)"/>
+    <path d="M 130 314 H 60 V 162 H 128" marker-end="url(#a)"/>
+  </g>
+  <text x="66" y="240" font-size="12" fill="#57606a">next x</text>
+  <text x="30" y="358" font-size="11" fill="#57606a">Loop per symbol: compare, subtract, shift, add, then a table read.</text>
+
+  <!-- Architecture 2 -->
+  <rect x="490" y="15" width="455" height="355" rx="8" fill="#fdf1eb" stroke="#eb6834"/>
+  <text x="505" y="38" font-weight="600" fill="#a8441b">Architecture 2: precomputed table, lookup only</text>
+
+  <rect x="505" y="56" width="425" height="70" rx="5" fill="#ffffff" stroke="#eb6834" stroke-dasharray="4 3"/>
+  <text x="520" y="76" font-weight="600">Initial phase (Python generator in this repo)</text>
+  <text x="520" y="94" font-size="12">for every state x and symbol s: run one Architecture 1 step,</text>
+  <text x="520" y="110" font-size="12">store next x and nbBits at address {x, s}</text>
+
+  <rect x="505" y="150" width="90" height="44" rx="5" fill="#ffffff" stroke="#eb6834"/>
+  <text x="550" y="177" text-anchor="middle" font-weight="600">s</text>
+  <rect x="625" y="150" width="110" height="44" rx="5" fill="#ffffff" stroke="#eb6834"/>
+  <text x="680" y="170" text-anchor="middle" font-size="12">address</text>
+  <text x="680" y="186" text-anchor="middle" font-size="12">= {x, s}</text>
+
+  <rect x="770" y="140" width="160" height="50" rx="5" fill="#ffffff" stroke="#eb6834"/>
+  <text x="850" y="162" text-anchor="middle" font-weight="600">StateTable</text>
+  <text x="850" y="179" text-anchor="middle" font-size="11" fill="#57606a">next x</text>
+  <rect x="770" y="206" width="160" height="50" rx="5" fill="#ffffff" stroke="#eb6834"/>
+  <text x="850" y="228" text-anchor="middle" font-weight="600">nbBitsTable</text>
+  <text x="850" y="245" text-anchor="middle" font-size="11" fill="#57606a">bits to emit</text>
+
+  <rect x="770" y="282" width="160" height="44" rx="5" fill="#ffffff" stroke="#eb6834"/>
+  <text x="850" y="302" text-anchor="middle" font-size="12">output</text>
+  <text x="850" y="318" text-anchor="middle" font-size="12">x[nbBits−1 : 0]</text>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 595 172 H 623" marker-end="url(#a)"/>
+    <path d="M 735 165 H 768" marker-end="url(#a)"/>
+    <path d="M 750 165 V 231 H 768" marker-end="url(#a)"/>
+    <path d="M 850 256 V 280" marker-end="url(#a)"/>
+    <path d="M 850 140 V 132 H 680 V 148" marker-end="url(#a)"/>
+    <path d="M 717 126 V 136" stroke="none"/>
+  </g>
+  <text x="690" y="145" font-size="12" fill="#57606a">next x</text>
+  <text x="505" y="346" font-size="11" fill="#57606a">Loop per symbol: one table read. Table size L × S entries;</text>
+  <text x="505" y="360" font-size="11" fill="#57606a">with L = 16·S that is 16·S², quadratic in the number of symbols.</text>
+
+  <!-- Python flow -->
+  <rect x="15" y="390" width="930" height="115" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="30" y="412" font-weight="600">Python flow (this repository)</text>
+  <g font-size="12">
+    <rect x="30" y="428" width="160" height="58" rx="5" fill="#ffffff" stroke="#8c959f"/>
+    <text x="110" y="451" text-anchor="middle" font-weight="600">Symbol distribution</text>
+    <text x="110" y="469" text-anchor="middle" font-size="11" fill="#57606a">random, skewed; counts L_s</text>
+    <rect x="220" y="428" width="160" height="58" rx="5" fill="#ffffff" stroke="#8c959f"/>
+    <text x="300" y="451" text-anchor="middle" font-weight="600">Spread</text>
+    <text x="300" y="469" text-anchor="middle" font-size="11" fill="#57606a">state → symbol assignment</text>
+    <rect x="410" y="428" width="160" height="58" rx="5" fill="#ffffff" stroke="#8c959f"/>
+    <text x="490" y="451" text-anchor="middle" font-weight="600">Encoder tables</text>
+    <text x="490" y="469" text-anchor="middle" font-size="11" fill="#57606a">k, start, bound, State, nbBits</text>
+    <rect x="600" y="428" width="160" height="58" rx="5" fill="#ffffff" stroke="#8c959f"/>
+    <text x="680" y="451" text-anchor="middle" font-weight="600">SystemVerilog</text>
+    <text x="680" y="469" text-anchor="middle" font-size="11" fill="#57606a">case blocks for the RTL</text>
+    <rect x="790" y="428" width="140" height="58" rx="5" fill="#ffffff" stroke="#8c959f"/>
+    <text x="860" y="451" text-anchor="middle" font-weight="600">Golden I/O</text>
+    <text x="860" y="469" text-anchor="middle" font-size="11" fill="#57606a">for the testbench</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 190 457 H 218" marker-end="url(#a)"/>
+    <path d="M 380 457 H 408" marker-end="url(#a)"/>
+    <path d="M 570 457 H 598" marker-end="url(#a)"/>
+    <path d="M 760 457 H 788" marker-end="url(#a)"/>
+  </g>
+</svg>

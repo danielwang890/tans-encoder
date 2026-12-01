@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0b0b0b">
+  <title>Clock rate vs. number of symbols, Architecture 1 vs. Architecture 2 (post-synthesis, TSMC 40 nm)</title>
+  <rect width="760" height="420" fill="#fcfcfb"/>
+
+  <text x="80" y="30" font-size="15" font-weight="600">Clock rate vs. number of symbols</text>
+  <text x="80" y="50" font-size="12" fill="#52514e">Post-synthesis, TSMC 40 nm. One symbol per cycle, so GHz = Gsymbols/s.</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#52514e">
+    <line x1="470" y1="26" x2="492" y2="26" stroke="#2a78d6" stroke-width="2"/>
+    <circle cx="481" cy="26" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+    <text x="498" y="30">Architecture 1</text>
+    <line x1="600" y1="26" x2="622" y2="26" stroke="#eb6834" stroke-width="2"/>
+    <circle cx="611" cy="26" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+    <text x="628" y="30">Architecture 2</text>
+  </g>
+
+  <!-- grid: y 0..4 GHz -> 350..70 (70 px per GHz) -->
+  <g stroke="#e4e3df" stroke-width="1">
+    <line x1="80" y1="70" x2="720" y2="70"/>
+    <line x1="80" y1="140" x2="720" y2="140"/>
+    <line x1="80" y1="210" x2="720" y2="210"/>
+    <line x1="80" y1="280" x2="720" y2="280"/>
+  </g>
+  <line x1="80" y1="350" x2="720" y2="350" stroke="#8a8984" stroke-width="1"/>
+  <g font-size="12" fill="#52514e" text-anchor="end">
+    <text x="70" y="74">4</text>
+    <text x="70" y="144">3</text>
+    <text x="70" y="214">2</text>
+    <text x="70" y="284">1</text>
+    <text x="70" y="354">0</text>
+  </g>
+  <text x="22" y="210" font-size="12" fill="#52514e" transform="rotate(-90 22 210)" text-anchor="middle">GHz (1 / clock period)</text>
+
+  <!-- x: 8..512 symbols, log2 spacing, 7 points 80..720 -->
+  <g font-size="12" fill="#52514e" text-anchor="middle">
+    <text x="80" y="372">8</text>
+    <text x="186.7" y="372">16</text>
+    <text x="293.3" y="372">32</text>
+    <text x="400" y="372">64</text>
+    <text x="506.7" y="372">128</text>
+    <text x="613.3" y="372">256</text>
+    <text x="720" y="372">512</text>
+    <text x="400" y="398">Number of symbols (log scale)</text>
+  </g>
+
+  <!-- Architecture 1 -->
+  <polyline fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"
+    points="80,237.1 186.7,237.1 293.3,245.5 400,252.8 506.7,256.7 613.3,262.5 720,272.2"/>
+  <g fill="#2a78d6" stroke="#fcfcfb" stroke-width="2">
+    <circle cx="80" cy="237.1" r="4"><title>8 symbols: 1.613 GHz</title></circle>
+    <circle cx="186.7" cy="237.1" r="4"><title>16 symbols: 1.613 GHz</title></circle>
+    <circle cx="293.3" cy="245.5" r="4"><title>32 symbols: 1.493 GHz</title></circle>
+    <circle cx="400" cy="252.8" r="4"><title>64 symbols: 1.389 GHz</title></circle>
+    <circle cx="506.7" cy="256.7" r="4"><title>128 symbols: 1.333 GHz</title></circle>
+    <circle cx="613.3" cy="262.5" r="4"><title>256 symbols: 1.25 GHz</title></circle>
+    <circle cx="720" cy="272.2" r="4"><title>512 symbols: 1.111 GHz</title></circle>
+  </g>
+
+  <!-- Architecture 2 -->
+  <polyline fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"
+    points="80,100.0 186.7,116.7 293.3,131.3 400,233.3"/>
+  <g fill="#eb6834" stroke="#fcfcfb" stroke-width="2">
+    <circle cx="80" cy="100.0" r="4"><title>8 symbols: 3.571 GHz</title></circle>
+    <circle cx="186.7" cy="116.7" r="4"><title>16 symbols: 3.333 GHz</title></circle>
+    <circle cx="293.3" cy="131.3" r="4"><title>32 symbols: 3.125 GHz</title></circle>
+    <circle cx="400" cy="233.3" r="4"><title>64 symbols: 1.667 GHz</title></circle>
+  </g>
+
+  <!-- selective labels -->
+  <g font-size="12" fill="#0b0b0b">
+    <text x="80" y="88" text-anchor="start">3.57</text>
+    <text x="293.3" y="119" text-anchor="middle">3.13</text>
+    <text x="293.3" y="266" text-anchor="middle">1.49</text>
+    <text x="410" y="226" text-anchor="start">1.67</text>
+    <text x="720" y="292" text-anchor="end">1.11</text>
+  </g>
+  <g font-size="12" fill="#52514e">
+    <text x="420" y="160">Architecture 2 not built</text>
+    <text x="420" y="176">above 64 symbols</text>
+    <text x="520" y="244">Architecture 1</text>
+    <text x="196" y="100">Architecture 2</text>
+  </g>
+</svg>
